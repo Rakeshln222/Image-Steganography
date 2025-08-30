@@ -1,0 +1,168 @@
+Possible extensions (quick list)
+
+Password encryption — encrypt payload with a password (PBKDF2 + Fernet).
+
+Hide files (not just text) — embed arbitrary files (with filename metadata).
+
+Compression before embedding — gzip payload to reduce size.
+
+GUI (Tkinter) — file chooser, preview, encode/decode buttons.
+
+CLI + Batch mode — encode multiple inputs at once.
+
+Capacity estimator / pre-check — tells user if cover image can hold payload.
+
+Support for multiple channels / LSB depth — 1 or 2 LSBs per channel (tradeoff: capacity vs detectability).
+
+Stego header with flags — store payload length/type/encryption/compression flags so decoder is robust.
+
+Support only lossless images — auto-enforce PNG/BMP; warn against JPEG.
+
+File integrity + optional checksum — verify extracted file matches original (SHA256).
+
+Web app (Flask) — upload image + payload, return stego image.
+
+Advanced: transform-domain (DCT) for JPEGs — hide in frequency domain (harder; advanced).
+
+Step-by-step plan (milestones like a single-room Django Chat App)
+
+Follow these milestones one-by-one. Each milestone should be small, testable and commit-ready.
+
+Milestone 0 — Setup
+
+Create project folder image-stego/.
+
+Create virtualenv and install libs:
+
+python -m venv venv
+source venv/bin/activate   # or venv\Scripts\activate on Windows
+pip install pillow numpy cryptography
+
+
+Create README.md, requirements.txt.
+
+Milestone 1 — Minimal encoder/decoder (text only, LSB=1 bit/channel)
+
+Goal: encode a short text into a PNG and decode it back.
+
+Tasks:
+
+Write encode_text(cover_path, out_path, text) and decode_text(stego_path).
+
+Use simple delimiter (e.g., ###) OR — better — a fixed header (we’ll use header later).
+
+Test with small text and a PNG (prefer >= 512×512).
+
+Milestone 2 — Robust header + capacity check
+
+Goal: use a binary header so you can embed arbitrary bytes.
+
+Design:
+
+Header format (fixed 6 bytes):
+
+4 bytes: payload length (unsigned int, big-endian)
+
+1 byte: payload type (1=text, 2=file)
+
+1 byte: flags (bit0=encrypted, bit1=compressed, others reserved)
+
+Capacity formula:
+
+capacity_bits = width * height * channels  # channels = 3 for RGB
+capacity_bytes = capacity_bits // 8
+
+
+Example (512×512 RGB):
+512×512 = 262144 pixels → *3 channels = 786432 bits → 786432/8 = 98,304 bytes (≈96 KiB).
+
+Reject payloads > capacity.
+
+Milestone 3 — File payloads (filename + data)
+
+Goal: allow hiding files and restore original filename.
+
+Payload layout for files:
+
+2 bytes: filename length (unsigned short, big-endian)
+
+filename bytes
+
+file data bytes (optionally compressed/encrypted)
+
+Milestone 4 — Add compression & encryption
+
+Goal: gzip compress, optionally encrypt with password.
+
+Compression: gzip.compress(bytes) and gzip.decompress(bytes).
+
+Encryption:
+
+Derive key with PBKDF2HMAC(SHA256) + random 16-byte salt.
+
+Use cryptography.Fernet for encryption: store salt + token as payload bytes.
+
+Set flags bit for encrypted so decoder knows to derive key using provided password.
+
+Milestone 5 — Improve embedding (numpy for speed)
+
+Convert PIL.Image → numpy.array → flatten() → set LSBs in sequence for speed.
+
+Save result as PNG.
+
+Milestone 6 — GUI (Tkinter)
+
+Build simple GUI:
+
+Buttons: Select Cover Image, Select Text/File, Set Password, Encode, Decode.
+
+Show capacity check and success/failure messages.
+
+Milestone 7 — Testing & docs
+
+Create test images and test files of boundary sizes.
+
+Write README with usage examples and screenshots.
+
+Add small demo video/GIF.
+
+Milestone 8 — Optional extras
+
+Two-LSB option, batch mode, web UI with Flask, audio/video stego, stego-detection resistance.
+
+Capacity example (digit-by-digit per rules)
+
+For a 512×512 RGB image:
+
+pixels = 512 × 512 = 262,144.
+
+bits usable = pixels × 3 channels = 262,144 × 3 = 786,432 bits.
+
+bytes usable = 786,432 ÷ 8 = 98,304 bytes (which is 96 KiB since 98,304 ÷ 1024 = 96).
+
+So a plain text of 50 KB (≈51,200 bytes) + header fits comfortably in a 512×512 RGB PNG if you use LSB=1.
+Testing checklist (what to verify)
+
+ Encoder accepts only PNG/BMP; warns for JPEG.
+
+ Extracted text/file equals original (use SHA256 to confirm).
+
+ Encryption: wrong password fails to decrypt.
+
+ Capacity check blocks too-large payloads and gives clear message.
+
+ GUI buttons don’t hang; saving stego image works.
+
+ Test edge cases: empty message, maximum size, non-ASCII text.
+
+Final notes & next steps
+
+If you want, I can:
+
+a) Produce a single-file ready-to-run script (encode/decode + file support + optional password) — paste-and-run.
+
+b) Give a full Tkinter GUI implementation with all features.
+
+c) Create a GitHub-ready project structure + README and sample test images.
+
+Tell me which of (a)/(b)/(c) you want right now and I’ll drop the full code you can run. (No wait — I’ll deliver it in the same reply when you pick.)
