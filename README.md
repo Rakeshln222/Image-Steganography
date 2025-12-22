@@ -1,5 +1,3 @@
-
-```markdown
 # 🖼 Image Steganography Tool (Python + Tkinter)
 
 ## 📌 Overview
@@ -10,8 +8,6 @@ To improve security, the project supports **password protection**. When enabled,
 
 The project also includes a **Tkinter-based GUI** for easy use — users can select images, enter text, add an optional password, and perform encode/decode operations seamlessly.
 
----
-
 ## 🚀 Features
 - 🔒 Hide **secret text messages** inside images.
 - 🖼 Supports **lossless formats** (PNG, BMP).
@@ -19,7 +15,6 @@ The project also includes a **Tkinter-based GUI** for easy use — users can sel
 - 🎨 User-friendly **Tkinter GUI** for interaction.
 - ✅ Encode and decode hidden text with just a few clicks.
 
----
 
 ## 🛠 Technologies Used
 - **Python 3.x**
@@ -27,7 +22,6 @@ The project also includes a **Tkinter-based GUI** for easy use — users can sel
 - [Cryptography](https://pypi.org/project/cryptography/) → Message encryption/decryption
 - [Tkinter](https://docs.python.org/3/library/tkinter.html) → GUI development
 
----
 
 ## 📂 Project Structure
 ```
@@ -39,16 +33,13 @@ Image-Stegano-Tool/
 │── README.md         # Project documentation
 │── sample\_images/    # (Optional) test images
 
-````
 
----
 
 ## ⚙️ Installation & Setup
 1. Clone this repository or download the source code:
    ```bash
    git clone https://github.com/your-username/Image-Stegano-Tool.git
-   cd Image-Stegano-Tool
-````
+   cd Image-Stegano-Too
 
 2. Create a virtual environment (optional but recommended):
 
@@ -63,8 +54,6 @@ Image-Stegano-Tool/
    ```bash
    pip install -r requirements.txt
    ```
-
----
 
 ## ▶️ Usage
 
@@ -87,7 +76,6 @@ python stego_gui.py
 * Enter the **password** (if used during encoding).
 * Click **Decode** → The hidden message is displayed.
 
----
 
 ## 📖 Working Principle
 
@@ -102,7 +90,6 @@ python stego_gui.py
   * Encryption: [Fernet (AES-based)](https://cryptography.io/en/latest/fernet/).
   * Decryption requires the same password to reveal the hidden text.
 
----
 
 ## 📌 Example
 
@@ -117,7 +104,6 @@ python stego_gui.py
 * Input Image: `stego_out.png`
 * Output: `"Hello Rakesh!"`
 
----
 
 ## 🎯 Applications
 
@@ -126,7 +112,6 @@ python stego_gui.py
 * Confidential information sharing.
 * Educational use for learning steganography & cryptography.
 
----
 
 ## ⚠️ Limitations
 
@@ -134,7 +119,6 @@ python stego_gui.py
 * Limited storage capacity → depends on image size.
 * Supports only **text hiding** (not full file hiding).
 
----
 
 ## 🔮 Future Enhancements
 
@@ -142,8 +126,6 @@ python stego_gui.py
 * Add **compression** to increase capacity.
 * Web-based version using Flask/Django.
 * More advanced steganography techniques (DCT, audio/video steganography).
-
----
 
 ## 👨‍💻 Author
 
